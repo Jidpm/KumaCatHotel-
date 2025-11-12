@@ -1,18 +1,23 @@
 import { authApi } from "../api/authApi";
-import createHttpError from "http-errors"
+// import createHttpError from "http-errors"
 
 
 export async function registerUser(userData) {
     try {
+        console.log('register')
         const response = await authApi.post('/register', userData)
         return response.data
     } catch (error) {
         const status = error.response?.status || 500
         const message = error.response?.data?.message || "Registration failed."
-        throw createHttpError(status, message)
+        //error obj
+        const apiError = new Error(message)
+        apiError.status = status
+        throw apiError
     }
 }
-
+        
+    
 // export async function loginUser(loginData) {
 //     try {
 //         const response = await authApi.post('/login', loginData);

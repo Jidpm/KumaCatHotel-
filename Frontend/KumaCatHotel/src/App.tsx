@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Button } from "./components/ui/button";
 import { Card } from "./components/ui/card";
 import { LoginDialog } from "./components/LoginDialog";
 import { RegisterDialog } from "./components/RegisterDialog";
 import { RoomDetailDialog } from "./components/RoomDetailDialog";
 import { BookingDialog } from "./components/BookingDialog";
+import { ProfileDialog } from "./components/ProfileDialog";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
-import { Cat, Heart, Shield, Calendar, Phone, Mail, MapPin, Menu, X, ArrowRight } from "lucide-react";
+import { Cat, Heart, Shield, Calendar, Phone, Mail, MapPin, Menu, X, ArrowRight, User } from "lucide-react";
 
 // Room data
 const roomsData = [
@@ -122,9 +123,14 @@ export default function App() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [registerOpen, setRegisterOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [selectedRoom, setSelectedRoom] = useState<typeof roomsData[0] | null>(null);
+  const [selectedRoom, setSelectedRoom] = useState(null);
   const [roomDetailOpen, setRoomDetailOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  
+  // Login state
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userData, setUserData] = useState(null);
 
   const handleRoomClick = (room: typeof roomsData[0]) => {
     setSelectedRoom(room);
@@ -137,15 +143,34 @@ export default function App() {
     setBookingOpen(true);
   };
 
-  const handleSwitchToRegister = () => {
+  const handleSwitchToRegister = useCallback(() => {
     setLoginOpen(false);
     setRegisterOpen(true);
-  };
+  }, []);
 
-  const handleSwitchToLogin = () => {
+  const handleSwitchToLogin = useCallback(() => {
     setRegisterOpen(false);
     setLoginOpen(true);
-  };
+  }, []);
+
+  // Handle successful login (simulated)
+  const handleLoginSuccess = useCallback(() => {
+    setIsLoggedIn(true);
+    setUserData({
+      name: "สมชาย ใจดี",
+      email: "somchai@example.com",
+      phone: "081-234-5678",
+      address: "กรุงเทพมหานคร",
+    });
+    setLoginOpen(false);
+  }, []);
+
+  // Handle logout
+  const handleLogout = useCallback(() => {
+    setIsLoggedIn(false);
+    setUserData(null);
+    setProfileOpen(false);
+  }, []);
 
   return (
     <div className="min-h-screen bg-white">
@@ -175,12 +200,23 @@ export default function App() {
               <a href="#contact" className="text-[#8B6F47] hover:text-[#6F5638] transition-colors">
                 ติดต่อ
               </a>
-              <Button
-                onClick={() => setLoginOpen(true)}
-                className="bg-[#8B6F47] hover:bg-[#6F5638] text-white"
-              >
-                เข้าสู่ระบบ
-              </Button>
+              {isLoggedIn ? (
+                <Button
+                  onClick={() => setProfileOpen(true)}
+                  variant="outline"
+                  className="border-[#8B6F47] text-[#8B6F47] hover:bg-[#F5EFE7] flex items-center gap-2"
+                >
+                  <User className="w-4 h-4" />
+                  โปรไฟล์
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => setLoginOpen(true)}
+                  className="bg-[#8B6F47] hover:bg-[#6F5638] text-white"
+                >
+                  เข้าสู่ระบบ
+                </Button>
+              )}
             </nav>
 
             {/* Mobile Menu Button */}
@@ -210,12 +246,29 @@ export default function App() {
               <a href="#contact" className="text-[#8B6F47] hover:text-[#6F5638]">
                 ติดต่อ
               </a>
-              <Button
-                onClick={() => setLoginOpen(true)}
-                className="bg-[#8B6F47] hover:bg-[#6F5638] text-white"
-              >
-                เข้าสู่ระบบ
-              </Button>
+              {isLoggedIn ? (
+                <Button
+                  onClick={() => {
+                    setProfileOpen(true);
+                    setMobileMenuOpen(false);
+                  }}
+                  variant="outline"
+                  className="border-[#8B6F47] text-[#8B6F47] hover:bg-[#F5EFE7] flex items-center gap-2 justify-center"
+                >
+                  <User className="w-4 h-4" />
+                  โปรไฟล์
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => {
+                    setLoginOpen(true);
+                    setMobileMenuOpen(false);
+                  }}
+                  className="bg-[#8B6F47] hover:bg-[#6F5638] text-white"
+                >
+                  เข้าสู่ระบบ
+                </Button>
+              )}
             </nav>
           )}
         </div>
@@ -493,7 +546,7 @@ export default function App() {
         </div>
       </footer>
 
-      <LoginDialog open={loginOpen} onOpenChange={setLoginOpen} onSwitchToRegister={handleSwitchToRegister} />
+      <LoginDialog open={loginOpen} onOpenChange={setLoginOpen} onSwitchToRegister={handleSwitchToRegister} onLoginSuccess={handleLoginSuccess} />
       <RegisterDialog open={registerOpen} onOpenChange={setRegisterOpen} onSwitchToLogin={handleSwitchToLogin} />
       <RoomDetailDialog
         open={roomDetailOpen}
@@ -506,6 +559,7 @@ export default function App() {
         onOpenChange={setBookingOpen}
         room={selectedRoom}
       />
+      <ProfileDialog open={profileOpen} onOpenChange={setProfileOpen} userData={userData} onLogout={handleLogout} />
     </div>
   );
 }

@@ -4,9 +4,11 @@ import { registerSchema } from "../shemas/registerSchema";
 import { registerUser } from "../service/registerUser.service";
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from "../components/ui/button"
+import { Label } from "../components/ui/label";
+import { Input } from "../components/ui/input";
 
 
-export function registerForm({ onSuccess, onSwitchToLogin}){
+export function RegisterForm({ onSuccess, onSwitchToLogin}){
     const [apiError, setApiError] = useState(null)
     const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -22,7 +24,7 @@ export function registerForm({ onSuccess, onSwitchToLogin}){
     const onSubmit = async (data) => {
         setIsSubmitting(true)
         setApiError(null)
-
+        console.log("submit register")
         try {
             await registerUser(data)
             alert('ลงทะเบียนสำเร็จ!! กรุณาเข้าสู่ระบบ')
@@ -36,7 +38,6 @@ export function registerForm({ onSuccess, onSwitchToLogin}){
             setIsSubmitting(false)
         }
     }
-
    
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-4">
@@ -49,7 +50,7 @@ export function registerForm({ onSuccess, onSwitchToLogin}){
             <div className="grid grid-cols-2 gap-4">
                 {/* First Name */}
                 <div className="space-y-2">
-                    <Label htmlFor="firstName" className="text-[#8B6F47]">ชื่อ</Label>
+                    <Label htmlFor="firstName" className="text-[#8B6F47]">ชื่อsssss</Label>
                     <Input id="firstName" type="text" placeholder="ชื่อ" {...register("firstName")} required />
                     {errors.firstName && <p className="text-xs text-red-500">{errors.firstName.message}</p>}
                 </div>
