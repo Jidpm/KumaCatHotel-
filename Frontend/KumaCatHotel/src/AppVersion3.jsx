@@ -1,25 +1,124 @@
-import { useState } from "react";
-import { Button } from "./components/ui/button";
-import { Card } from "./components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
+import { useState, useCallback } from "react";
+import { Button } from "../components/ui/button";
+import { Card } from "../components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
 import { LoginDialog } from "./components/LoginDialog";
 import { RegisterDialog } from "./components/RegisterDialog";
+import { RoomDetailDialog } from "./components/RoomDetailDialog";
+import { BookingDialog } from "./components/BookingDialog";
+import { ProfileDialog } from "./components/ProfileDialog";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
-import { Cat, Heart, Shield, Calendar, Phone, Mail, MapPin, Star, Award, Users, Clock } from "lucide-react";
+import { Cat, Heart, Shield, Calendar, Phone, Mail, MapPin, Star, Award, Users, Clock, User } from "lucide-react";
 
 export default function AppVersion3() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [registerOpen, setRegisterOpen] = useState(false);
+  const [selectedRoom, setSelectedRoom] = useState(null);
+  const [roomDetailOpen, setRoomDetailOpen] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  
+  // Login state
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userData, setUserData] = useState(null);
 
-  const handleSwitchToRegister = () => {
+  const handleSwitchToRegister = useCallback(() => {
     setLoginOpen(false);
     setRegisterOpen(true);
-  };
+  }, []);
 
-  const handleSwitchToLogin = () => {
+  const handleSwitchToLogin = useCallback(() => {
     setRegisterOpen(false);
     setLoginOpen(true);
+  }, []);
+
+  // Handle successful login (simulated)
+  const handleLoginSuccess = useCallback(() => {
+    setIsLoggedIn(true);
+    setUserData({
+      name: "สมชาย ใจดี",
+      email: "somchai@example.com",
+      phone: "081-234-5678",
+      address: "กรุงเทพมหานคร",
+    });
+    setLoginOpen(false);
+  }, []);
+
+  // Handle logout
+  const handleLogout = useCallback(() => {
+    setIsLoggedIn(false);
+    setUserData(null);
+    setProfileOpen(false);
+  }, []);
+
+  const handleRoomClick = (room) => {
+    setSelectedRoom(room);
+    setRoomDetailOpen(true);
   };
+
+  const handleBookNow = (room) => {
+    setSelectedRoom(room);
+    setRoomDetailOpen(false);
+    setBookingOpen(true);
+  };
+
+  // Room data
+  const roomsData = [
+    {
+      id: "standard",
+      name: "ห้องสแตนดาร์ด",
+      nameEn: "Standard Room",
+      price: 350,
+      size: "2x3 เมตร",
+      capacity: "เหมาะสำหรับแมว 1 ตัว",
+      description: "ห้องพักขนาดกะทัดรัด เหมาะสำหรับแมว 1 ตัว พร้อมอุปกรณ์ครบครัน",
+      images: [
+        "https://images.unsplash.com/photo-1690335466277-7968a05daa74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYXQlMjByZWxheGluZ3xlbnwxfHx8fDE3NjI0NDU3ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      ],
+      features: [
+        "กระบะทราย Premium",
+        "ต้นไม้แมวขนาดกลาง",
+        "กล้องวงจรปิด CCTV",
+        "ระบบปรับอากาศอัตโนมัติ",
+      ],
+    },
+    {
+      id: "deluxe",
+      name: "ห้องดีลักซ์",
+      nameEn: "Deluxe Room",
+      price: 650,
+      size: "3x4 เมตร",
+      capacity: "เหมาะสำหรับแมว 1-2 ตัว",
+      description: "ห้องพักขนาดกลาง พื้นที่กว้างขวาง พร้อมของเล่นหลากหลาย",
+      images: [
+        "https://images.unsplash.com/photo-1638826595775-e2eae86cda8e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYXQlMjBwbGF5aW5nfGVufDF8fHx8MTc2MjQxNjU5OXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      ],
+      features: [
+        "ทุกอย่างในห้องสแตนดาร์ด",
+        "ต้นไม้แมวขนาดใหญ่ 2 ต้น",
+        "พื้นที่เล่นส่วนตัว",
+        "หน้าต่างวิวสวน",
+      ],
+    },
+    {
+      id: "suite",
+      name: "ห้องสวีท",
+      nameEn: "Suite Room",
+      price: 950,
+      size: "4x5 เมตร",
+      capacity: "เหมาะสำหรับแมว 2-3 ตัว",
+      description: "ห้องพักระดับพรีเมียม พร้อมบริการ VIP",
+      images: [
+        "https://images.unsplash.com/photo-1579101324336-b71150dc9378?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBpbnRlcmlvciUyMGJlaWdlfGVufDF8fHx8MTc2MjQ4NDAwMXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+      ],
+      features: [
+        "ทุกอย่างในห้องดีลักซ์",
+        "ห้องนอนแยก + ห้องเล่นแยก",
+        "บริการ VIP",
+        "ระเบียงส่วนตัว",
+      ],
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-white">
@@ -31,7 +130,7 @@ export default function AppVersion3() {
               <div className="w-10 h-10 bg-gradient-to-br from-[#8B6F47] to-[#6F5638] rounded-lg flex items-center justify-center">
                 <Cat className="w-6 h-6 text-white" />
               </div>
-              <span className="text-[#8B6F47]">Everyday</span>
+              <span className="text-[#8B6F47]">Kuma Cat Hotel</span>
             </div>
 
             <nav className="hidden md:flex items-center gap-8">
@@ -41,13 +140,24 @@ export default function AppVersion3() {
               <a href="#contact" className="text-sm text-[#8B6F47] hover:text-[#6F5638]">Contact</a>
             </nav>
 
-            <Button
-              onClick={() => setLoginOpen(true)}
-              variant="outline"
-              className="border-[#8B6F47] text-[#8B6F47] hover:bg-[#F5EFE7]"
-            >
-              Login
-            </Button>
+            {isLoggedIn ? (
+              <Button
+                onClick={() => setProfileOpen(true)}
+                variant="outline"
+                className="border-[#8B6F47] text-[#8B6F47] hover:bg-[#F5EFE7] flex items-center gap-2"
+              >
+                <User className="w-4 h-4" />
+                Profile
+              </Button>
+            ) : (
+              <Button
+                onClick={() => setLoginOpen(true)}
+                variant="outline"
+                className="border-[#8B6F47] text-[#8B6F47] hover:bg-[#F5EFE7]"
+              >
+                Login
+              </Button>
+            )}
           </div>
         </div>
       </header>
@@ -79,7 +189,7 @@ export default function AppVersion3() {
               <Calendar className="w-4 h-4 mr-2" />
               Book Now
             </Button>
-            <Button variant="outline" className="border-white text-white hover:bg-white/10">
+            <Button variant="outline" className="border-white text-[#8B6F47] hover:bg-white/10">
               Learn More
             </Button>
           </div>
@@ -199,9 +309,21 @@ export default function AppVersion3() {
                         <span className="text-[#8B6F47]">฿350</span>
                         <span className="text-[#A68A64]"> / วัน</span>
                       </div>
-                      <Button className="bg-[#8B6F47] hover:bg-[#6F5638] text-white">
-                        Book This Room
-                      </Button>
+                      <div className="flex gap-3">
+                        <Button 
+                          variant="outline"
+                          className="border-[#8B6F47] text-[#8B6F47] hover:bg-[#F5EFE7]"
+                          onClick={() => handleRoomClick(roomsData[0])}
+                        >
+                          More Detail
+                        </Button>
+                        <Button 
+                          className="bg-[#8B6F47] hover:bg-[#6F5638] text-white"
+                          onClick={() => handleBookNow(roomsData[0])}
+                        >
+                          Book This Room
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -257,9 +379,21 @@ export default function AppVersion3() {
                         <span className="text-[#8B6F47]">฿650</span>
                         <span className="text-[#A68A64]"> / วัน</span>
                       </div>
-                      <Button className="bg-[#8B6F47] hover:bg-[#6F5638] text-white">
-                        Book This Room
-                      </Button>
+                      <div className="flex gap-3">
+                        <Button 
+                          variant="outline"
+                          className="border-[#8B6F47] text-[#8B6F47] hover:bg-[#F5EFE7]"
+                          onClick={() => handleRoomClick(roomsData[1])}
+                        >
+                          More Detail
+                        </Button>
+                        <Button 
+                          className="bg-[#8B6F47] hover:bg-[#6F5638] text-white"
+                          onClick={() => handleBookNow(roomsData[1])}
+                        >
+                          Book This Room
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -315,9 +449,21 @@ export default function AppVersion3() {
                         <span className="text-[#8B6F47]">฿950</span>
                         <span className="text-[#A68A64]"> / วัน</span>
                       </div>
-                      <Button className="bg-[#8B6F47] hover:bg-[#6F5638] text-white">
-                        Book This Room
-                      </Button>
+                      <div className="flex gap-3">
+                        <Button 
+                          variant="outline"
+                          className="border-[#8B6F47] text-[#8B6F47] hover:bg-[#F5EFE7]"
+                          onClick={() => handleRoomClick(roomsData[2])}
+                        >
+                          More Detail
+                        </Button>
+                        <Button 
+                          className="bg-[#8B6F47] hover:bg-[#6F5638] text-white"
+                          onClick={() => handleBookNow(roomsData[2])}
+                        >
+                          Book This Room
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -403,7 +549,7 @@ export default function AppVersion3() {
                 </div>
                 <div>
                   <h3 className="text-[#8B6F47] mb-1">Email</h3>
-                  <p className="text-sm text-[#A68A64]">info@everydaycathotel.com</p>
+                  <p className="text-sm text-[#A68A64]">info@kumahotel.com</p>
                 </div>
               </div>
 
@@ -446,8 +592,11 @@ export default function AppVersion3() {
         </div>
       </footer>
 
-      <LoginDialog open={loginOpen} onOpenChange={setLoginOpen} onSwitchToRegister={handleSwitchToRegister} />
+      <LoginDialog open={loginOpen} onOpenChange={setLoginOpen} onSwitchToRegister={handleSwitchToRegister} onLoginSuccess={handleLoginSuccess} />
       <RegisterDialog open={registerOpen} onOpenChange={setRegisterOpen} onSwitchToLogin={handleSwitchToLogin} />
+      <RoomDetailDialog open={roomDetailOpen} onOpenChange={setRoomDetailOpen} room={selectedRoom} onBookNow={handleBookNow} />
+      <BookingDialog open={bookingOpen} onOpenChange={setBookingOpen} room={selectedRoom} />
+      <ProfileDialog open={profileOpen} onOpenChange={setProfileOpen} userData={userData} onLogout={handleLogout} />
     </div>
   );
 }

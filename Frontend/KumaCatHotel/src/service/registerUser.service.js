@@ -10,10 +10,10 @@ export async function registerUser(userData) {
     } catch (error) {
         const status = error.response?.status || 500
         const message = error.response?.data?.message || "Registration failed."
-        //error obj
+        // error obj
         const apiError = new Error(message)
         apiError.status = status
-        throw apiError
+        throw apiErrors
     }
 }
         

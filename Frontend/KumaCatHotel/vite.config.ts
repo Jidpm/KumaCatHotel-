@@ -1,14 +1,19 @@
-
+  import { fileURLToPath } from 'url';
+  import tailwindcss from '@tailwindcss/vite';
   import { defineConfig } from 'vite';
   import react from '@vitejs/plugin-react-swc';
   import path from 'path';
-  import tailwindcss from '@tailwindcss/vite'
+  
+  // because __dirname was showing undefined
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = path.dirname(__filename);
 
   export default defineConfig({
     plugins: [react(),tailwindcss()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {
+        "@": path.resolve(__dirname, "./"),
         'vaul@1.1.2': 'vaul',
         'sonner@2.0.3': 'sonner',
         'recharts@2.15.2': 'recharts',
@@ -47,7 +52,6 @@
         '@radix-ui/react-aspect-ratio@1.1.2': '@radix-ui/react-aspect-ratio',
         '@radix-ui/react-alert-dialog@1.1.6': '@radix-ui/react-alert-dialog',
         '@radix-ui/react-accordion@1.2.3': '@radix-ui/react-accordion',
-        '@': path.resolve(__dirname, './src'),
       },
     },
     build: {
@@ -55,7 +59,11 @@
       outDir: 'build',
     },
     server: {
-      port: 5173,
+      port: 5174,
       open: true,
     },
   });
+
+
+
+

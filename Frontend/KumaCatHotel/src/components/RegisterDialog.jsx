@@ -1,7 +1,7 @@
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "../components/ui/dialog";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
 import { useState } from "react";
 import { useForm } from "react-hook-form"
 import { RegisterForm } from "../form/RegisterForm";
@@ -16,22 +16,23 @@ export function RegisterDialog({ open, onOpenChange, onSwitchToLogin }) {
     password: "",
     confirmPassword: ""
   });
+  
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
     
-    // Validate passwords match
-    if (formData.password !== formData.confirmPassword) {
-      alert("รหัสผ่านไม่ตรงกัน กรุณาลองใหม่อีกครั้ง");
-      return;
-    }
+  //   // Validate passwords match
+  //   if (formData.password !== formData.confirmPassword) {
+  //     alert("รหัสผ่านไม่ตรงกัน กรุณาลองใหม่อีกครั้ง");
+  //     return;
+  //   }
     
-    // Handle registration logic here
-    console.log("Register:", formData);
-    await registerUser(formData);
-    alert("สมัครสมาชิกสำเร็จ!");
-    onOpenChange(false);
-  };
+  //   // Handle registration logic here
+  //   console.log("Register:", formData);
+  //   await registerUser(formData);
+  //   alert("สมัครสมาชิกสำเร็จ!");
+  //   onOpenChange(false);
+  // };
 
   const handleChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -58,9 +59,9 @@ export function RegisterDialog({ open, onOpenChange, onSwitchToLogin }) {
             กรอกข้อมูลเพื่อสร้างบัญชีใหม่สำหรับการจองห้องพัก
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4 mt-4">
-          {/* <RegisterForm/> */}
-          <div className="grid grid-cols-2 gap-4">
+        {/* <form onSubmit={handleSubmit} className="space-y-4 mt-4"> */}
+          <RegisterForm onSuccess ={()=>{}} onSwitchToLogin ={()=>{}}/>
+          {/* <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="firstName" className="text-[#8B6F47]">
                 ชื่อ <span className="text-red-500">*</span>
@@ -177,8 +178,8 @@ export function RegisterDialog({ open, onOpenChange, onSwitchToLogin }) {
             >
               เข้าสู่ระบบ
             </button>
-          </div>
-        </form>
+          </div> */}
+        {/* </form> */}
       </DialogContent>
     </Dialog>
   );

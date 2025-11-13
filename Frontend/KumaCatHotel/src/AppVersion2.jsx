@@ -416,7 +416,7 @@ export default function AppVersion2() {
               <h4 className="mb-4">ติดต่อเรา</h4>
               <ul className="space-y-2 text-sm text-white/60">
                 <li>02-XXX-XXXX</li>
-                <li>info@everydaycathotel.com</li>
+                <li>info@kumahotel.com</li>
                 <li>กรุงเทพมหานคร</li>
               </ul>
             </div>

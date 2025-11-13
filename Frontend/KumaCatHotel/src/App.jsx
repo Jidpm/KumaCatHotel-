@@ -181,7 +181,7 @@ export default function App() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Cat className="w-8 h-8 text-[#8B6F47]" />
-              <span className="text-[#8B6F47]">Everyday Cat Hotel</span>
+              <span className="text-[#8B6F47]">Kuma Cat Hotel</span>
             </div>
 
             {/* Desktop Menu */}
@@ -391,7 +391,7 @@ export default function App() {
             <div>
               <h2 className="text-[#8B6F47] mb-6">เกี่ยวกับเรา</h2>
               <p className="text-[#A68A64] mb-4">
-                Everyday Cat Hotel คือโรงแรมแมวที่ก่อตั้งขึ้นด้วยความรักและใส่ใจในสัตว์เลี้ยง
+                Kuma Cat Hotel คือโรงแรมแมวที่ก่อตั้งขึ้นด้วยความรักและใส่ใจในสัตว์เลี้ยง
                 เราเข้าใจว่าแมวของคุณคือสมาชิกคนสำคัญในครอบครัว
               </p>
               <p className="text-[#A68A64] mb-4">
@@ -437,7 +437,7 @@ export default function App() {
                 <Mail className="w-6 h-6 text-[#8B6F47]" />
               </div>
               <h3 className="text-[#8B6F47] mb-2">อีเมล</h3>
-              <p className="text-[#A68A64]">info@everydaycathotel.com</p>
+              <p className="text-[#A68A64]">info@kumahotel.com</p>
             </Card>
 
             <Card className="p-6 text-center bg-[#FAF8F5] border-[#E8DCC8]">
@@ -458,7 +458,7 @@ export default function App() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <Cat className="w-6 h-6" />
-                <span>Everyday Cat Hotel</span>
+                <span>Kuma Cat Hotel</span>
               </div>
               <p className="text-white/80 text-sm">
                 โรงแรมแมวระดับพรีเมียม ดูแลน้องๆด้วยใจ
@@ -490,7 +490,7 @@ export default function App() {
             </div>
           </div>
           <div className="border-t border-white/20 mt-8 pt-8 text-center text-sm text-white/60">
-            © 2025 Everyday Cat Hotel. All rights reserved.
+            © 2025 Kuma Cat Hotel. All rights reserved.
           </div>
         </div>
       </footer>
